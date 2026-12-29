@@ -43,7 +43,7 @@ function interactiveHeadings(){
   h.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();const b=h.getBoundingClientRect();fire(b.left+b.width/2,b.top+b.height/2)}});
  }
  const hero=$('#heroText'),demo=$('#particleDemo');
- if(hero&&demo)demo.addEventListener('click',e=>{e.preventDefault();const targets=$('.herocopy > .eyebrow,#heroText,.herocopy > p,.herocopy .actions > .button,.herocopy .free-note');scatterTextGroup(targets,NaN,NaN)});
+ if(hero&&demo)demo.addEventListener('click',e=>{e.preventDefault();const targets=$$('.herocopy > .eyebrow,#heroText,.herocopy > p,.herocopy .actions > .button,.herocopy .free-note');scatterTextGroup(targets,NaN,NaN)});
  // Show one clear demonstration on the first home page visit in this tab.
  if(hero&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
   let played=false;try{played=sessionStorage.getItem('happycards.particle-demo.v2')==='1';if(!played)sessionStorage.setItem('happycards.particle-demo.v2','1')}catch{}
