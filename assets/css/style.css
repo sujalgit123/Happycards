@@ -25,3 +25,7 @@
 .particle-heading{touch-action:manipulation;cursor:pointer}
 .heading-burst{display:block!important;pointer-events:none!important;z-index:1000!important}
 @media(max-width:720px){.particle-demo{display:flex;margin:10px 0 0;min-height:44px;width:fit-content}.tap-hint{margin:4px 0 0}}
+
+/* BOOM: temporarily hide the letters only; retain button backgrounds and layout. */
+.boom-hide-text,.boom-hide-text *,.boom-hide-text::before,.boom-hide-text::after{color:transparent!important;-webkit-text-fill-color:transparent!important;-webkit-text-stroke-color:transparent!important;text-shadow:none!important}
+.free-note{display:inline}
