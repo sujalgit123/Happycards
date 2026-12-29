@@ -18,3 +18,10 @@
 @media(max-width:720px){.theme-search-label{max-width:100%}.filterbar{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:thin;padding-bottom:7px}.filterbar .filter{flex:none;white-space:nowrap;min-height:44px}}
 /* Explicit user taps may trigger a brief burst even when reduced motion is on; no automatic animation. */
 @media(prefers-reduced-motion:reduce){.heading-burst{display:block}}
+
+/* Clear, accessible replay button for the tactile headline animation. */
+.particle-demo{display:inline-flex;align-items:center;justify-content:center;min-height:44px;margin:8px 0 0 10px;padding:10px 14px;background:#171717;color:#ffdb32;font-weight:900;font-size:13px;letter-spacing:.05px}
+.particle-demo:hover{background:#38302a}
+.particle-heading{touch-action:manipulation;cursor:pointer}
+.heading-burst{display:block!important;pointer-events:none!important;z-index:1000!important}
+@media(max-width:720px){.particle-demo{display:flex;margin:10px 0 0;min-height:44px;width:fit-content}.tap-hint{margin:4px 0 0}}

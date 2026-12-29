@@ -27,46 +27,63 @@ function title(eyebrow,h,p){return '<section class="page-intro"><div class="wrap
 function tile(t){return '<a class="theme-tile" href="create.html?theme='+t.id+'"><div class="tile-image '+t.layout+'" style="background:'+t.bg+';color:'+t.fg+'"><span>'+esc(t.category)+'</span><strong>'+esc(t.title)+'</strong><img src="'+t.art+'" alt="" loading="lazy"><span>MADE WITH LOVE</span></div><div class="tile-caption"><div>'+esc(t.name)+'<small>'+esc(t.category)+'</small></div><b class="tile-plus" aria-hidden="true">+</b></div></a>'}
 function themeSection(items,home=false){return '<section class="section"><div class="wrap"><div class="sectionhead"><div><div class="eyebrow">Pick a feeling</div><h2>'+ (home?'A card for every mood.':'Find your perfect card.')+'</h2><p>60 original designs for the big moments and the tiny ones.</p></div>'+(home?button('Browse all themes','themes.html','yellow'):'')+'</div><div class="filterbar" id="filters"></div><label class="field theme-search-label">Search themes<input type="search" id="themeSearch" placeholder="Find a theme, occasion or mood"></label><div class="themegrid" id="themegrid">'+items.map(tile).join('')+'</div></div></section>'}
 function filters(home){let curr='All',query='';const render=()=>{$('#filters').innerHTML=['All',...categories].map(c=>'<button class="filter '+(c===curr?'on':'')+'" data-category="'+esc(c)+'" aria-pressed="'+(c===curr)+'">'+esc(c)+'</button>').join('');let a=curr==='All'?themes:themes.filter(t=>t.category===curr);if(query)a=a.filter(t=>(t.name+' '+t.category+' '+t.title).toLowerCase().includes(query));else if(home&&curr==='All')a=categories.map(cat=>themes.find(t=>t.category===cat)).filter(Boolean).slice(0,12);$('#themegrid').innerHTML=a.length?a.map(tile).join(''):'<p>No matching themes. Try another search.</p>';$$('#filters button').forEach(b=>b.onclick=()=>{curr=b.dataset.category;render()})};$('#themeSearch').oninput=e=>{query=e.target.value.toLowerCase().trim();render()};render()}
-function home(){main.innerHTML='<section class="hero"><div class="hero-inner"><div class="herocopy"><div class="eyebrow">Make someone smile today.</div><h1 id="heroText"><span class="line">Little cards.</span><span class="line accent">Big feelings.</span></h1><canvas class="particle-canvas" id="particleText" aria-hidden="true"></canvas><p>Turn a little thought into a big smile. Create a personal greeting card, pick your vibe, and send happiness in a link.</p><div class="actions">'+button('Create a card','create.html')+button('Explore themes','themes.html','white')+'</div><div class="subnote">✳ Free, personal & no sign-up needed. <span class="tap-hint">Tap the headline for a surprise.</span></div></div><div class="hero-art" aria-label="Playful greeting cards"><div class="hero-star">✳</div><div class="backcard"><strong>BEST DAY<br>EVER!</strong><img src="assets/images/birthday-01.svg" alt=""><small>MAKE A WISH</small></div><div class="frontcard"><span class="smalltag">A LITTLE NOTE FOR YOU</span><strong>YOU ARE<br>AMAZING!</strong><img src="assets/images/friendship-01.svg" alt=""><small>HAPPYCARDS.</small></div><div class="hero-stamp">60<br>happy<br>designs</div><div class="hero-star two">✳</div></div></div></section><div class="strip">Birthday <span>✳</span> Love <span>✳</span> Friendship <span>✳</span> Celebration <span>✳</span> Just because <span>✳</span></div>'+themeSection([],true)+'<section class="section alt"><div class="wrap"><div class="sectionhead"><div><div class="eyebrow">Simple as a smile</div><h2>Made in three little steps.</h2></div></div><div class="howgrid"><div class="how"><div class="number">01</div><h3>Choose your vibe.</h3><p>Find a design that feels like the person you’re celebrating.</p></div><div class="how"><div class="number">02</div><h3>Make it yours.</h3><p>Write a heartfelt note, change the colors, and add a fun sticker or GIF.</p></div><div class="how"><div class="number">03</div><h3>Share the happy.</h3><p>Send your personalized card as a link and let them open the surprise.</p></div></div></div></section><section class="section"><div class="wrap"><div class="banner"><h2>Go make someone’s day.</h2>'+button('Create a card','create.html','yellow')+'</div></div></section>';filters(true)}
+function home(){main.innerHTML='<section class="hero"><div class="hero-inner"><div class="herocopy"><div class="eyebrow">Make someone smile today.</div><h1 id="heroText"><span class="line">Little cards.</span><span class="line accent">Big feelings.</span></h1><canvas class="particle-canvas" id="particleText" aria-hidden="true"></canvas><p>Turn a little thought into a big smile. Create a personal greeting card, pick your vibe, and send happiness in a link.</p><div class="actions">'+button('Create a card','create.html')+button('Explore themes','themes.html','white')+'</div><div class="subnote">✳ Free, personal & no sign-up needed. <button type="button" class="particle-demo" id="particleDemo" aria-controls="heroText">✳ Try particle effect</button><span class="tap-hint">Tap the big headline to scatter its letters.</span></div></div><div class="hero-art" aria-label="Playful greeting cards"><div class="hero-star">✳</div><div class="backcard"><strong>BEST DAY<br>EVER!</strong><img src="assets/images/birthday-01.svg" alt=""><small>MAKE A WISH</small></div><div class="frontcard"><span class="smalltag">A LITTLE NOTE FOR YOU</span><strong>YOU ARE<br>AMAZING!</strong><img src="assets/images/friendship-01.svg" alt=""><small>HAPPYCARDS.</small></div><div class="hero-stamp">60<br>happy<br>designs</div><div class="hero-star two">✳</div></div></div></section><div class="strip">Birthday <span>✳</span> Love <span>✳</span> Friendship <span>✳</span> Celebration <span>✳</span> Just because <span>✳</span></div>'+themeSection([],true)+'<section class="section alt"><div class="wrap"><div class="sectionhead"><div><div class="eyebrow">Simple as a smile</div><h2>Made in three little steps.</h2></div></div><div class="howgrid"><div class="how"><div class="number">01</div><h3>Choose your vibe.</h3><p>Find a design that feels like the person you’re celebrating.</p></div><div class="how"><div class="number">02</div><h3>Make it yours.</h3><p>Write a heartfelt note, change the colors, and add a fun sticker or GIF.</p></div><div class="how"><div class="number">03</div><h3>Share the happy.</h3><p>Send your personalized card as a link and let them open the surprise.</p></div></div></div></section><section class="section"><div class="wrap"><div class="banner"><h2>Go make someone’s day.</h2>'+button('Create a card','create.html','yellow')+'</div></div></section>';filters(true)}
 function particleText(){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;const c=$('#particleText'),box=$('.herocopy'),head=$('#heroText');if(!c||!head)return;const r=box.getBoundingClientRect(),hr=head.getBoundingClientRect(),ratio=Math.min(devicePixelRatio,2);c.width=Math.round(r.width*ratio);c.height=Math.round(r.height*ratio);const ctx=c.getContext('2d');ctx.scale(ratio,ratio);const mask=document.createElement('canvas');mask.width=Math.ceil(r.width);mask.height=Math.ceil(r.height);const m=mask.getContext('2d');m.fillStyle='#171717';m.textBaseline='top';for(const line of $$('.line',head)){let s=getComputedStyle(line),b=line.getBoundingClientRect();m.font='900 '+s.fontSize+' Arial';m.fillText(line.textContent,b.x-r.x,b.y-r.y+Math.max(0,(b.height-parseFloat(s.fontSize))/2))}let dat=m.getImageData(0,0,mask.width,mask.height).data,pts=[],step=Math.max(4,Math.floor(mask.width/100));for(let y=0;y<mask.height;y+=step)for(let x=0;x<mask.width;x+=step){if(dat[(y*mask.width+x)*4+3]>140)pts.push({x,y,sx:x+(Math.random()-.5)*160,sy:y+(Math.random()-.5)*130,c:Math.random()<.18?'#ff806f':'#171717'})}if(!pts.length)return;head.style.opacity='0';head.style.transition='opacity .45s';let start=performance.now();function go(now){let p=Math.min(1,(now-start)/1050),q=1-Math.pow(1-p,3);ctx.clearRect(0,0,r.width,r.height);for(const a of pts){ctx.fillStyle=a.c;ctx.globalAlpha=Math.min(1,p*5);ctx.fillRect(a.sx+(a.x-a.sx)*q,a.sy+(a.y-a.sy)*q,step*.65,step*.65)}if(p<1)requestAnimationFrame(go);else{head.style.opacity='1';c.style.transition='opacity .45s';c.style.opacity='0';setTimeout(()=>c.remove(),600)}}requestAnimationFrame(go)}
 // Tap-to-scatter heading particles. Canvas draws the actual letter positions, then reunites them.
 function interactiveHeadings(){
  const targets=$$('#heroText,.sectionhead h2,.page-intro h1,.editor-head h1,.recipient h1,.banner h2');
  for(const h of targets){
-   h.classList.add('particle-heading');h.tabIndex=0;h.title='Tap or click to scatter the letters';
-   let lastTap=0,down=null;h.addEventListener('pointerdown',e=>{down=[e.clientX,e.clientY]},{passive:true});h.addEventListener('pointerup',e=>{if(down&&Math.hypot(e.clientX-down[0],e.clientY-down[1])<18){lastTap=performance.now();scatterHeading(h,e.clientX,e.clientY)}down=null},{passive:true});h.addEventListener('pointercancel',()=>{down=null});h.addEventListener('click',e=>{if(performance.now()-lastTap>450)scatterHeading(h,e.clientX,e.clientY)});
-   h.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();const b=h.getBoundingClientRect();scatterHeading(h,b.left+b.width/2,b.top+b.height/2)}});
+  h.classList.add('particle-heading');h.tabIndex=0;h.title='Tap or click to scatter the letters';
+  let last=0,start=null;const fire=(x,y)=>{if(performance.now()-last<450&&last)return;last=performance.now();scatterHeading(h,x,y)};
+  h.addEventListener('touchstart',e=>{const t=e.touches[0];if(t)start=[t.clientX,t.clientY]},{passive:true});
+  h.addEventListener('touchend',e=>{const t=e.changedTouches[0];if(t&&start&&Math.hypot(t.clientX-start[0],t.clientY-start[1])<25)fire(t.clientX,t.clientY);start=null},{passive:true});
+  h.addEventListener('touchcancel',()=>{start=null},{passive:true});
+  h.addEventListener('pointerup',e=>{if(e.pointerType==='mouse')fire(e.clientX,e.clientY)},{passive:true});
+  h.addEventListener('click',e=>fire(e.clientX,e.clientY));
+  h.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();const b=h.getBoundingClientRect();fire(b.left+b.width/2,b.top+b.height/2)}});
+ }
+ const hero=$('#heroText'),demo=$('#particleDemo');
+ if(hero&&demo)demo.addEventListener('click',e=>{e.preventDefault();const b=hero.getBoundingClientRect();scatterHeading(hero,b.left+b.width/2,b.top+b.height/2)});
+ // Show one clear demonstration on the first home page visit in this tab.
+ if(hero&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+  let played=false;try{played=sessionStorage.getItem('happycards.particle-demo.v2')==='1';if(!played)sessionStorage.setItem('happycards.particle-demo.v2','1')}catch{}
+  if(!played)setTimeout(()=>{const r=hero.getBoundingClientRect();if(r.top>=0&&r.top<innerHeight*.72&&!hero.dataset.particleBusy)scatterHeading(hero,r.left+r.width/2,r.top+r.height/2)},850)
  }
 }
 function scatterHeading(h,tapX,tapY){
- if(h.dataset.particleBusy==='1')return; const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
- const box=h.getBoundingClientRect(),style=getComputedStyle(h);
- if(box.width<1||box.height<1)return;
- const w=Math.ceil(box.width),height=Math.ceil(box.height),mask=document.createElement('canvas');mask.width=w;mask.height=height;
- const m=mask.getContext('2d',{willReadFrequently:true});m.fillStyle='#000';m.textBaseline='top';
- const walk=document.createTreeWalker(h,NodeFilter.SHOW_TEXT);let node;
- while(node=walk.nextNode()){
-   const st=getComputedStyle(node.parentElement);m.font=st.fontWeight+' '+st.fontSize+' '+st.fontFamily;
-   const val=node.nodeValue;for(let i=0;i<val.length;i++){if(!val[i].trim())continue;const range=document.createRange();range.setStart(node,i);range.setEnd(node,i+1);const r=range.getBoundingClientRect();m.fillText(val[i],r.left-box.left,r.top-box.top+(r.height-parseFloat(st.fontSize))*.45)}
- }
- const pix=m.getImageData(0,0,w,height).data,step=Math.max(3,Math.ceil(w/155)),pts=[];
- for(let y=0;y<height;y+=step)for(let x=0;x<w;x+=step)if(pix[(y*w+x)*4+3]>120){
-   const dx=box.left+x-tapX,dy=box.top+y-tapY,dist=Math.hypot(dx,dy)||1,force=24+Math.random()*65;
-   pts.push({x:box.left+x,y:box.top+y,vx:dx/dist*force+(Math.random()-.5)*36,vy:dy/dist*force+(Math.random()-.5)*38,color:Math.random()<.11?'#ff806f':style.color});
- }
- if(!pts.length)return;
+ if(!h||h.dataset.particleBusy==='1')return;
+ const b=h.getBoundingClientRect(),st=getComputedStyle(h);if(b.width<1||b.height<1)return;
+ const w=Math.ceil(b.width),ht=Math.ceil(b.height),step=Math.max(4,Math.ceil(w/155)),pts=[];
+ const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const colors=[st.color,st.color,st.color,st.color,'#ff806f','#2459de','#7651b4'];
+ function add(x,y){let dx=b.left+x-tapX,dy=b.top+y-tapY,dist=Math.hypot(dx,dy)||1;let force=(innerWidth<600?48:85)+Math.random()*(innerWidth<600?85:145);pts.push({x,y,vx:dx/dist*force+(Math.random()-.5)*70,vy:dy/dist*force+(Math.random()-.5)*95,spin:(Math.random()-.5)*8,c:colors[Math.floor(Math.random()*colors.length)]})}
+ try{
+  const mask=document.createElement('canvas');mask.width=w;mask.height=ht;const m=mask.getContext('2d',{willReadFrequently:true});if(!m)throw Error('Canvas unavailable');
+  m.textBaseline='top';m.fillStyle='#111';
+  const walk=document.createTreeWalker(h,NodeFilter.SHOW_TEXT);let node;
+  while(node=walk.nextNode()){const st=getComputedStyle(node.parentElement);m.font=st.fontWeight+' '+st.fontSize+' '+st.fontFamily;const val=node.nodeValue;
+   for(let i=0;i<val.length;i++){if(!val[i].trim())continue;const range=document.createRange();range.setStart(node,i);range.setEnd(node,i+1);const r=range.getBoundingClientRect();m.fillText(val[i],r.left-b.left,r.top-b.top+Math.max(0,(r.height-parseFloat(st.fontSize))*.42))}
+  }
+  const pix=m.getImageData(0,0,w,ht).data;for(let y=0;y<ht;y+=step)for(let x=0;x<w;x+=step)if(pix[(y*w+x)*4+3]>95)add(x,y);
+ }catch{}
+ // Safe fallback on browsers that do not support pixel sampling.
+ if(pts.length<30){for(let i=0;i<180;i++)add(Math.random()*w,Math.random()*ht)}
  const cv=document.createElement('canvas');cv.className='heading-burst';cv.setAttribute('aria-hidden','true');
- const ratio=Math.min(devicePixelRatio||1,2),vw=document.documentElement.clientWidth,vh=innerHeight;cv.width=Math.ceil(vw*ratio);cv.height=Math.ceil(vh*ratio);cv.style.width=vw+'px';cv.style.height=vh+'px';document.body.append(cv);
- const ctx=cv.getContext('2d');ctx.scale(ratio,ratio);const old=h.style.opacity;h.dataset.particleBusy='1';h.style.opacity='0';let start=performance.now(),raf,done=false;
- const reset=()=>{if(done)return;done=true;cancelAnimationFrame(raf);cv.remove();h.style.opacity=old||'1';delete h.dataset.particleBusy;window.removeEventListener('scroll',reset);window.removeEventListener('resize',reset);};
- window.addEventListener('scroll',reset,{passive:true,once:true});window.addEventListener('resize',reset,{passive:true,once:true});
+ const ratio=Math.min(devicePixelRatio||1,1.75),vw=document.documentElement.clientWidth,vh=innerHeight;
+ cv.width=Math.ceil(vw*ratio);cv.height=Math.ceil(vh*ratio);cv.style.cssText='position:fixed;top:0;left:0;width:'+vw+'px;height:'+vh+'px;display:block!important;z-index:1000;pointer-events:none;';
+ const ctx=cv.getContext('2d');if(!ctx){h.animate([{opacity:1,transform:'scale(1)'},{opacity:.35,transform:'scale(1.06)'},{opacity:1,transform:'scale(1)'}],{duration:850});return}
+ document.body.append(cv);ctx.scale(ratio,ratio);const old=h.style.opacity;h.dataset.particleBusy='1';h.style.opacity='0';
+ let start=performance.now(),raf,done=false,duration=reduced?650:1850;
+ const reset=()=>{if(done)return;done=true;cancelAnimationFrame(raf);cv.remove();h.style.opacity=old||'1';delete h.dataset.particleBusy;};
  function draw(now){
-   const t=Math.min(1,(now-start)/(reduced?450:1260));const q=t<.39?1-Math.pow(1-t/.39,3):Math.pow((1-t)/.61,2);
-   ctx.clearRect(0,0,vw,vh);
-   for(const p of pts){ctx.fillStyle=p.color;ctx.globalAlpha=Math.max(.3,1-q*.33);ctx.fillRect(p.x+p.vx*q,p.y+p.vy*q,Math.max(2,step*.82),Math.max(2,step*.82));}
-   if(t<1)raf=requestAnimationFrame(draw);else reset();
+  if(!h.isConnected){reset();return}
+  const t=Math.min(1,(now-start)/duration),r=h.getBoundingClientRect();let q=t<.32?1-Math.pow(1-t/.32,3):t<.5?1:Math.pow((1-t)/.5,1.7);
+  ctx.clearRect(0,0,vw,vh);const size=Math.max(3,step*.9);
+  for(const p of pts){ctx.fillStyle=p.c;ctx.globalAlpha=.8+(.2*(1-q));ctx.fillRect(r.left+p.x+p.vx*q,r.top+p.y+p.vy*q,size,size)}
+  if(t>.9)h.style.opacity=String((t-.9)*10);
+  if(t<1)raf=requestAnimationFrame(draw);else reset()
  }
- raf=requestAnimationFrame(draw);setTimeout(reset,1600)
+ raf=requestAnimationFrame(draw);setTimeout(reset,duration+300)
 }
 const palette=[
  ['Sunshine','#ffdb32'],['Lemon','#fff16c'],['Apricot','#ffb881'],['Coral','#ff806f'],['Tangerine','#ff832d'],['Cherry','#df344f'],
