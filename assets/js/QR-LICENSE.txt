@@ -1,0 +1,3 @@
+QR Code Generator for JavaScript, Copyright (c) 2009 Kazuhiko Arase.
+Licensed under the MIT license. https://opensource.org/license/mit/
+The source distribution includes copyright and license attribution in qrcode.js.

@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "sample",
+  "theme": "birthday-01",
+  "receiver": "Friend",
+  "sender": "HappyCards",
+  "title": "Make a wish!",
+  "message": "May your day be full of bright moments. Keep smiling!",
+  "background": "#ffdb32",
+  "textColor": "#191919",
+  "font": "modern",
+  "gif": "",
+  "sticker": "",
+  "animation": "confetti",
+  "photo": "",
+  "mode": "envelope"
+}
